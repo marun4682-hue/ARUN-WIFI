@@ -18,6 +18,7 @@ Set these server-side environment variables (never in browser JavaScript or Git)
 - RAZORPAY_KEY_SECRET
 - RAZORPAY_WEBHOOK_SECRET
 - ARUN_WIFI_DB (optional persistent SQLite path)
+- ARUN_WIFI_PAYMENTS_ENABLED (defaults to false; keep false until router integration and end-to-end tests are complete)
 
 Install with `pip install -r requirements.txt`, then run locally with:
 ```sh
