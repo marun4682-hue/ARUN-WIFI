@@ -23,15 +23,38 @@ main{max-width:520px;margin:auto}header{text-align:center;padding:18px 8px 24px}
 <section class="card"><p class="notice"><b>সতর্কতা:</b> অনলাইন পেমেন্ট গেটওয়ে এবং TL-R470T+ রাউটারের লাইভ সংযোগ এখনো যুক্ত হয়নি। তাই এই পেজে এখনো টাকা নেওয়া হয় না। সংযোগ সম্পন্ন না হওয়া পর্যন্ত কাউকে পেমেন্ট করতে বলবেন না।</p></section>
 <div class="foot">© 2026 ARUN WiFi</div>
 </main>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 const radios=[...document.querySelectorAll('input[name="plan"]')];
+const statusEl=document.getElementById('status');
+const payButton=document.getElementById('pay');
+let paymentsEnabled=false;
 radios.forEach(r=>r.addEventListener('change',()=>{document.querySelectorAll('.plan').forEach(p=>p.classList.toggle('selected',p.querySelector('input').checked));}));
-document.getElementById('pay').addEventListener('click',()=>{
- const phone=document.getElementById('phone').value.trim();
- if(!/^[6-9][0-9]{9}$/.test(phone)){document.getElementById('status').textContent='সঠিক ১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন।';return;}
- const selected=radios.find(r=>r.checked).value;
- const packages={day:'₹১০ / ১ দিন',20:'₹১০০ / ২০ দিন',30:'₹১৫০ / ৩০ দিন'};
- document.getElementById('status').textContent='আপনার নির্বাচন: '+packages[selected]+'। পেমেন্ট গেটওয়ে এখনো যুক্ত হয়নি, তাই কোনো টাকা কাটা হবে না।';
+fetch('/api/config').then(r=>r.ok?r.json():null).then(config=>{
+  paymentsEnabled=!!(config && config.payments_enabled && config.key_id);
+  statusEl.textContent=paymentsEnabled?'প্যাকেজ বেছে মোবাইল নম্বর দিয়ে নিরাপদ পেমেন্ট শুরু করুন।':'ওয়েবসাইট ও সার্ভারের সংযোগ প্রস্তুত হচ্ছে। পেমেন্ট এখনো চালু নয়—এখন কোনো টাকা দেবেন না।';
+}).catch(()=>{statusEl.textContent='সার্ভার এখনো সংযুক্ত নয়। পেমেন্ট চালু হয়নি—এখন কোনো টাকা দেবেন না।';});
+payButton.addEventListener('click',async()=>{
+  const phone=document.getElementById('phone').value.trim();
+  if(!/^[6-9][0-9]{9}$/.test(phone)){statusEl.textContent='সঠিক ১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন।';return;}
+  if(!paymentsEnabled){statusEl.textContent='পেমেন্ট ব্যবস্থা এখনো চালু হয়নি। অনুগ্রহ করে এখন পেমেন্ট করবেন না।';return;}
+  payButton.disabled=true;
+  statusEl.textContent='নিরাপদ পেমেন্ট অর্ডার তৈরি হচ্ছে…';
+  try{
+    const package_id=radios.find(r=>r.checked).value;
+    const response=await fetch('/api/create-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,package_id:package_id})});
+    const order=await response.json();
+    if(!response.ok||!order.ok) throw new Error(order.error||'অর্ডার তৈরি করা যায়নি।');
+    const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:'ARUN WiFi',description:'WiFi Recharge',order_id:order.order_id,prefill:{contact:phone},handler:async function(result){
+      statusEl.textContent='পেমেন্ট যাচাই হচ্ছে…';
+      const verified=await fetch('/api/verify-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(result)});
+      const data=await verified.json();
+      statusEl.textContent=data.ok?'পেমেন্ট যাচাই হয়েছে। রাউটারের সংযোগ সম্পূর্ণ না হওয়া পর্যন্ত ইন্টারনেট চালু হবে না.':(data.error||'পেমেন্ট যাচাই করা যায়নি। সহায়তার জন্য যোগাযোগ করুন।');
+    },modal:{ondismiss:function(){statusEl.textContent='পেমেন্ট সম্পন্ন হয়নি। চাইলে আবার চেষ্টা করুন।';}}});
+    checkout.on('payment.failed',function(){statusEl.textContent='পেমেন্ট ব্যর্থ হয়েছে। কোনো রিচার্জ সক্রিয় হয়নি।';});
+    checkout.open();
+  }catch(error){statusEl.textContent=error.message||'সার্ভারের সঙ্গে যোগাযোগ করা যায়নি।';}
+  finally{payButton.disabled=false;}
 });
 </script>
 </body></html>
