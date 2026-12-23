@@ -38,3 +38,10 @@ The TP-Link TL-R470T+ v6 is the captive-portal gateway in this project. The rout
 
 ## Deployment
 The project previously referenced PythonAnywhere, but deployment has not been performed. Confirm the actual hosting account and its available plan/features before deployment. No paid hosting or recurring service should be enabled without the owner's explicit approval.
+
+## Automated checks
+Run the safety and package-rule tests from the repository root:
+```sh
+python -m unittest discover -s backend/tests -v
+```
+These tests cover the health/config endpoints, the default payment-off switch, input validation, and server-controlled package prices. They do not simulate a real Razorpay payment or router activation.
