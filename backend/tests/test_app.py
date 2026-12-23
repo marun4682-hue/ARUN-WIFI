@@ -60,3 +60,46 @@ class ArunWifiApiTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_paid_order_gets_server_calculated_expiry(self):
+        from datetime import datetime, timezone
+        from backend.app import db, activate_paid_order
+        now = datetime.now(timezone.utc)
+        with db() as conn:
+            conn.execute("""INSERT INTO orders
+                (order_id, phone, package_id, amount, status, created_at)
+                VALUES (?, ?, ?, ?, 'created', ?)""",
+                ("order_test_day", "9876543210", "day", 1000, now.isoformat()))
+        payment = {"amount": 1000, "currency": "INR", "status": "captured"}
+        activate_paid_order("order_test_day", "pay_test_day", payment)
+        with db() as conn:
+            row = conn.execute("SELECT status, expires_at FROM orders WHERE order_id=?",
+                               ("order_test_day",)).fetchone()
+        self.assertEqual(row["status"], "paid")
+        expiry = datetime.fromisoformat(row["expires_at"])
+        self.assertGreaterEqual((expiry - now).total_seconds(), 23 * 60 * 60)
+
+    def test_paid_order_cannot_be_activated_with_wrong_amount(self):
+        from backend.app import db, activate_paid_order
+        from datetime import datetime, timezone
+        with db() as conn:
+            conn.execute("""INSERT INTO orders
+                (order_id, phone, package_id, amount, status, created_at)
+                VALUES (?, ?, ?, ?, 'created', ?)""",
+                ("order_test_bad", "9876543210", "day", 1000,
+                 datetime.now(timezone.utc).isoformat()))
+        with self.assertRaises(ValueError):
+            activate_paid_order("order_test_bad", "pay_test_bad",
+                                {"amount": 1, "currency": "INR", "status": "captured"})
+
+    def test_invalid_webhook_signature_is_rejected(self):
+        with patch("backend.app.WEBHOOK_SECRET", "test-webhook-secret"):
+            response = self.client.post(
+                "/api/webhook/razorpay",
+                data=b'{"event":"payment.captured"}',
+                content_type="application/json",
+                headers={"X-Razorpay-Signature": "invalid",
+                         "X-Razorpay-Event-Id": "evt_invalid"}
+            )
+        self.assertEqual(response.status_code, 400)
