@@ -3,41 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARUN WiFi</title>
+  <meta name="theme-color" content="#071b35">
+  <title>ARUN WiFi | রিচার্জ পোর্টাল</title>
   <style>
     *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:linear-gradient(145deg,#071b35,#0b6b68);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
-    .card{width:100%;max-width:430px;background:#ffffff12;border:1px solid #ffffff35;border-radius:24px;padding:28px 22px;box-shadow:0 18px 50px #0005;text-align:center;backdrop-filter:blur(10px)}
-    .logo{width:68px;height:68px;margin:0 auto 12px;border-radius:20px;background:#fff;color:#087c72;display:grid;place-items:center;font-size:25px;font-weight:800}
-    h1{margin:8px 0;font-size:30px;letter-spacing:1px}
-    .sub{color:#d5eeee;line-height:1.6;margin:8px 0 24px}
-    .box{background:#fff;color:#17323b;border-radius:16px;padding:18px;margin:14px 0;text-align:left}
-    .box h2{font-size:18px;margin:0 0 8px}
-    .box p{margin:0;color:#52636a;line-height:1.6;font-size:14px}
-    .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:14px;background:#ffd166;color:#172b36;font-size:16px;font-weight:700;text-decoration:none}
-    .note{font-size:12px;color:#c8e5e3;line-height:1.6;margin-top:20px}
-    .tag{display:inline-block;background:#ffffff20;border:1px solid #ffffff35;border-radius:30px;padding:7px 13px;font-size:12px}
+    body{margin:0;min-height:100vh;padding:24px 16px;font-family:Arial,"Noto Sans Bengali",sans-serif;color:#fff;background:linear-gradient(145deg,#071b35,#0b6b68)}
+    main{max-width:520px;margin:0 auto}
+    header{text-align:center;padding:24px 12px}
+    .logo{width:68px;height:68px;margin:auto;border-radius:20px;background:#fff;color:#087c72;display:grid;place-items:center;font-size:25px;font-weight:800}
+    .tag{display:inline-block;margin-top:16px;padding:7px 13px;border:1px solid #ffffff45;border-radius:30px;font-size:12px}
+    h1{margin:12px 0 6px;font-size:32px}
+    .sub{margin:0;color:#d5eeee;line-height:1.7}
+    .panel{margin:16px 0;padding:20px;background:#ffffff13;border:1px solid #ffffff35;border-radius:20px;box-shadow:0 12px 32px #0002}
+    h2{margin:0 0 14px;font-size:20px}
+    .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .plan{padding:17px 12px;background:#fff;color:#17323b;border-radius:15px}
+    .plan strong{display:block;font-size:24px;margin:8px 0}
+    .plan small{color:#52636a;line-height:1.5}
+    .label{font-size:13px;color:#087c72;font-weight:700}
+    .info{font-size:14px;line-height:1.7;color:#e1f2ef;margin:0}
+    .steps{padding-left:20px;margin:0;color:#e1f2ef;font-size:14px;line-height:1.9}
+    .notice{padding:12px;border-radius:12px;background:#ffd166;color:#172b36;font-size:13px;line-height:1.6}
+    footer{text-align:center;color:#c8e5e3;font-size:12px;line-height:1.7;padding:16px 8px}
+    @media(max-width:360px){.plans{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
-  <main class="card">
+<main>
+  <header>
     <div class="logo">AW</div>
-    <span class="tag">WELCOME</span>
+    <span class="tag">WIFI RECHARGE PORTAL</span>
     <h1>ARUN WiFi</h1>
     <p class="sub">দ্রুত ও নির্ভরযোগ্য ইন্টারনেট পরিষেবা</p>
+  </header>
 
-    <section class="box">
-      <h2>Wi-Fi ব্যবহার করতে চান?</h2>
-      <p>নতুন কানেকশন, রিচার্জ বা প্যাকেজের দাম জানতে নেটওয়ার্ক অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</p>
-      <a class="btn" href="javascript:void(0)" onclick="alert('অনুগ্রহ করে Wi-Fi অ্যাডমিনের সঙ্গে যোগাযোগ করুন।')">অ্যাডমিনের সঙ্গে যোগাযোগ</a>
-    </section>
+  <section class="panel">
+    <h2>ইন্টারনেট প্যাকেজ</h2>
+    <div class="plans">
+      <article class="plan">
+        <span class="label">দৈনিক প্যাকেজ</span>
+        <strong>₹১০</strong>
+        <small>মেয়াদ: ১ দিন</small>
+      </article>
+      <article class="plan">
+        <span class="label">দীর্ঘমেয়াদি প্যাকেজ</span>
+        <strong>২০ দিন</strong>
+        <small>মূল্য ও বিস্তারিত অ্যাডমিনের কাছ থেকে নিশ্চিত করুন</small>
+      </article>
+    </div>
+  </section>
 
-    <section class="box">
-      <h2>রিচার্জ সংক্রান্ত তথ্য</h2>
-      <p>রিচার্জের টাকা দেওয়ার আগে প্যাকেজের মেয়াদ ও মূল্য অ্যাডমিনের কাছ থেকে নিশ্চিত করুন।</p>
-    </section>
+  <section class="panel">
+    <h2>কীভাবে রিচার্জ করবেন</h2>
+    <ol class="steps">
+      <li>আপনার পছন্দের প্যাকেজ বেছে নিন।</li>
+      <li>প্যাকেজের মূল্য ও মেয়াদ অ্যাডমিনের কাছে নিশ্চিত করুন।</li>
+      <li>অনুমোদিত পেমেন্ট ব্যবস্থা চালু হলে এখান থেকেই পেমেন্ট করা যাবে।</li>
+    </ol>
+  </section>
 
-    <p class="note">© 2026 ARUN WiFi<br>এই পেজটি তথ্য দেখানোর জন্য। অনলাইন পেমেন্ট, গ্রাহকের লগইন এবং ইন্টারনেট চালু করার ব্যবস্থা আলাদাভাবে সংযুক্ত করতে হবে।</p>
-  </main>
+  <section class="panel">
+    <p class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই পোর্টালের ডিজাইন প্রস্তুত। অনলাইন পেমেন্ট ও পেমেন্টের পর স্বয়ংক্রিয় ইন্টারনেট চালু করার ব্যবস্থা এখনো সংযুক্ত নয়। চালু না হওয়া পর্যন্ত কাউকে এই পেজে টাকা দিতে বলা হচ্ছে না।</p>
+  </section>
+
+  <footer>© 2026 ARUN WiFi<br>গ্রাহক সহায়তার জন্য নেটওয়ার্ক অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</footer>
+</main>
 </body>
 </html>
