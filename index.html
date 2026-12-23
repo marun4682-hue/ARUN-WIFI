@@ -16,15 +16,15 @@
     .sub{margin:0;color:#d5eeee;line-height:1.7}
     .panel{margin:16px 0;padding:20px;background:#ffffff13;border:1px solid #ffffff35;border-radius:20px;box-shadow:0 12px 32px #0002}
     h2{margin:0 0 14px;font-size:20px}
-    .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .plan{padding:17px 12px;background:#fff;color:#17323b;border-radius:15px}
-    .plan strong{display:block;font-size:24px;margin:8px 0}
+    .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    .plan{padding:15px 10px;background:#fff;color:#17323b;border-radius:15px;text-align:center}
+    .plan strong{display:block;font-size:23px;margin:8px 0}
     .plan small{color:#52636a;line-height:1.5}
-    .label{font-size:13px;color:#087c72;font-weight:700}
+    .label{font-size:12px;color:#087c72;font-weight:700}
     .steps{padding-left:20px;margin:0;color:#e1f2ef;font-size:14px;line-height:1.9}
     .notice{padding:12px;border-radius:12px;background:#ffd166;color:#172b36;font-size:13px;line-height:1.6}
     footer{text-align:center;color:#c8e5e3;font-size:12px;line-height:1.7;padding:16px 8px}
-    @media(max-width:360px){.plans{grid-template-columns:1fr}}
+    @media(max-width:390px){.plans{grid-template-columns:1fr}.plan{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}.plan strong{margin:0}.plan small{max-width:90px;text-align:right}}
   </style>
 </head>
 <body>
@@ -48,6 +48,11 @@
         <span class="label">২০ দিনের প্যাকেজ</span>
         <strong>₹১০০</strong>
         <small>মেয়াদ: ২০ দিন</small>
+      </article>
+      <article class="plan">
+        <span class="label">৩০ দিনের প্যাকেজ</span>
+        <strong>₹১৫০</strong>
+        <small>মেয়াদ: ৩০ দিন</small>
       </article>
     </div>
   </section>
