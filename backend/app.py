@@ -14,6 +14,7 @@ DB_PATH = os.environ.get("ARUN_WIFI_DB", os.path.join(APP_DIR, "arun_wifi.sqlite
 KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
 KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
 WEBHOOK_SECRET = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "")
+PAYMENTS_ENABLED = os.environ.get("ARUN_WIFI_PAYMENTS_ENABLED", "false").lower() == "true"
 CURRENCY = "INR"
 
 PACKAGES = {
@@ -64,7 +65,8 @@ def health():
 @app.get("/api/config")
 def public_config():
     return jsonify({
-        "key_id": KEY_ID,
+        "key_id": KEY_ID if PAYMENTS_ENABLED else "",
+        "payments_enabled": PAYMENTS_ENABLED,
         "currency": CURRENCY,
         "packages": {
             key: {"amount": value["amount"], "days": value["days"], "label": value["label"]}
@@ -75,6 +77,8 @@ def public_config():
 
 @app.post("/api/create-order")
 def create_order():
+    if not PAYMENTS_ENABLED:
+        return json_error("পেমেন্ট ব্যবস্থা এখনো পরীক্ষাধীন; এখন পেমেন্ট নেওয়া হচ্ছে না।", 503)
     data = request.get_json(silent=True) or {}
     phone = str(data.get("phone", "")).strip()
     package_id = str(data.get("package_id", "")).strip()
@@ -177,8 +181,6 @@ def razorpay_webhook():
         exists = conn.execute("SELECT 1 FROM webhook_events WHERE event_id=?", (event_id,)).fetchone()
         if exists:
             return jsonify({"ok": True, "duplicate": True})
-        conn.execute("INSERT INTO webhook_events VALUES (?, ?)",
-                     (event_id, datetime.now(timezone.utc).isoformat()))
     if event.get("event") in ("payment.captured", "order.paid"):
         entity = (event.get("payload", {}).get("payment", {}).get("entity")
                   or event.get("payload", {}).get("order", {}).get("entity") or {})
@@ -192,6 +194,9 @@ def razorpay_webhook():
             except Exception:
                 app.logger.exception("Webhook payment processing failed")
                 return json_error("Webhook processing failed; provider will retry", 500)
+    with db() as conn:
+        conn.execute("INSERT OR IGNORE INTO webhook_events VALUES (?, ?)",
+                     (event_id, datetime.now(timezone.utc).isoformat()))
     return jsonify({"ok": True})
 
 
