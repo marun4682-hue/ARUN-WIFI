@@ -6,10 +6,11 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from functools import wraps
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 import razorpay
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_DIR = os.path.dirname(APP_DIR)
 DB_PATH = os.environ.get("ARUN_WIFI_DB", os.path.join(APP_DIR, "arun_wifi.sqlite3"))
 KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
 KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
@@ -55,6 +56,11 @@ def razorpay_client():
 
 def json_error(message, status=400):
     return jsonify({"ok": False, "error": message}), status
+
+
+@app.get("/")
+def home():
+    return send_from_directory(PROJECT_DIR, "index.html")
 
 
 @app.get("/api/health")
